@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Question for You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: linear-gradient(160deg, #fce8f0 0%, #fdf0f5 40%, #fff5f8 70%, #fce8f0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(212, 83, 126, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(212, 83, 126, 0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .petal {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      background: rgba(212, 83, 126, 0.18);
+      border-radius: 50% 50% 50% 0;
+      animation: drift linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .scene-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(212, 83, 126, 0.18);
+      border-radius: 20px;
+      padding: 2.8rem 2.4rem;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 48px rgba(212, 83, 126, 0.1);
+    }
+
+    .show-label {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      color: #b05070;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      opacity: 0.75;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(212, 83, 126, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    .dot.active { background: #d4537e; transform: scale(1.3); }
+    .dot.done   { background: rgba(212, 83, 126, 0.55); }
+
+    .speaker {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: #c06080;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .dialogue {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: #3a1525;
+      line-height: 1.65;
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .direction {
+      font-size: 0.78rem;
+      color: #b06080;
+      font-style: italic;
+      font-weight: 200;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.4rem;
+      opacity: 0.75;
+      line-height: 1.6;
+    }
+
+    .continue-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.65rem 1.8rem;
+      background: transparent;
+      border: 1px solid rgba(212, 83, 126, 0.5);
+      border-radius: 50px;
+      color: #993556;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 300;
+    }
+
+    .continue-btn:hover {
+      background: rgba(212, 83, 126, 0.08);
+      border-color: #d4537e;
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212, 83, 126, 0.4), transparent);
+      margin: 0 auto 1.4rem;
+    }
+
+    .final-maybe {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      color: #3a1525;
+      font-weight: 300;
+      font-style: italic;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .final-question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: #6a2840;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .name-big {
+      font-size: 0.85rem;
+      letter-spacing: 0.4em;
+      color: #b05070;
+      text-transform: uppercase;
+      font-weight: 200;
+      margin-bottom: 2rem;
+    }
+
+    .answer-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn-yes {
+      padding: 0.7rem 2.2rem;
+      background: #d4537e;
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 300;
+      transition: all 0.3s ease;
+    }
+
+    .btn-yes:hover { background: #c04068; transform: translateY(-2px); }
+
+    .btn-no {
+      padding: 0.7rem 2.2rem;
+      background: transparent;
+      border: 1px solid rgba(212, 83, 126, 0.4);
+      border-radius: 50px;
+      color: #993556;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 300;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .confirmed {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: #c04068;
+      font-style: italic;
+      margin-top: 1.2rem;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .fade-enter { animation: fadeIn 0.7s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart-shower {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .floating-h {
+      position: absolute;
+      animation: floatUp 2.5s ease forwards;
+      opacity: 0;
+      color: #d4537e;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene-card" id="card">
+    <div class="show-label">Heated Rivalry</div>
+    <div class="progress-dots" id="dots"></div>
+    <div id="scene-content"></div>
+  </div>
+
+  <script>
+    const scenes = [
+      {
+        direction: "Lamps cast a soft, warm glow. The room is quiet and secluded.",
+        speaker: null,
+        dialogue: null,
+        btn: "Enter the room"
+      },
+      {
+        direction: "Shane sits on the edge of the bed, head in his hands. Exhausted. Raw. Completely unguarded.",
+        speaker: "Ilya",
+        dialogue: "I'm sorry I didn't text you last night.",
+        btn: "Continue"
+      },
+      {
+        direction: null,
+        speaker: "Shane",
+        dialogue: "No. It's okay.",
+        btn: "He looks up"
+      },
+      {
+        direction: "Shane's expression — desperate.",
+        speaker: "Shane",
+        dialogue: "I was excited about last night. I'm mostly mad at Marlo for fucking that up.",
+        btn: "Continue"
+      },
+      {
+        direction: null,
+        speaker: "Ilya",
+        dialogue: "He feels really bad.",
+        btn: "Continue"
+      },
+      {
+        direction: "Shane exhales. Runs a hand through his hair. Stares at the floor, gathering his courage.",
+        speaker: "Shane",
+        dialogue: "You know, I had a whole plan to ask you something. Maybe it's better if you just get dressed now.",
+        btn: "Continue"
+      },
+      {
+        direction: "Ilya shifts closer.",
+        speaker: "Ilya",
+        dialogue: "Why?",
+        btn: "Hear him out"
+      },
+      {
+        direction: null,
+        speaker: "Shane",
+        dialogue: "Because. I was going to ask you, Hollander... Will you come to my cottage this summer? Don't go to Russia. Come to my house. We'll have so much fun. It's so private. No one will know.",
+        btn: "Ilya steps closer"
+      },
+      {
+        direction: "Ilya stares at him. Heart hammering.",
+        speaker: "Ilya",
+        dialogue: "Hollander... You know I can't do that.",
+        btn: "But Shane continues"
+      },
+      {
+        direction: "Shane looks directly at Ilya. His voice breaks slightly.",
+        speaker: "Shane",
+        dialogue: "We could have a week. Or even two. Completely alone together. Maybe...",
+        btn: "Maybe"
+      },
+      {
+        direction: "Ilya walks toward Shane, the tension fading into something tender.",
+        speaker: "Ilya",
+        dialogue: "Maybe.",
+        btn: null,
+        final: true
+      }
+    ];
+
+    let current = 0;
+    let noMoves = 0;
+    const total = scenes.length;
+
+    function buildDots() {
+      const d = document.getElementById('dots');
+      d.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i < current ? ' done' : i === current ? ' active' : '');
+        d.appendChild(dot);
+      }
+    }
+
+    function render() {
+      buildDots();
+      const s = scenes[current];
+      const content = document.getElementById('scene-content');
+      content.className = 'fade-enter';
+      void content.offsetWidth;
+
+      if (s.final) {
+        content.innerHTML = `
+          <span class="final-maybe">Maybe.</span>
+          <div class="divider"></div>
+          <div class="final-question">So... will you go to prom with me?</div>
+          <div class="name-big">— just like Ilya said maybe —</div>
+          <div class="answer-buttons">
+            <button class="btn-yes" onclick="sayYes()">Yes ♡</button>
+            <button class="btn-no" id="noBtn" onclick="moveNo()">Maybe not...</button>
+          </div>
+          <div id="confirmed"></div>
+        `;
+        return;
+      }
+
+      let html = '';
+      if (s.direction) html += `<div class="direction">${s.direction}</div>`;
+      if (s.speaker)   html += `<div class="speaker">${s.speaker}</div>`;
+      if (s.dialogue)  html += `<div class="dialogue">"${s.dialogue}"</div>`;
+      if (s.btn)       html += `<button class="continue-btn" onclick="next()">${s.btn}</button>`;
+      content.innerHTML = html;
+    }
+
+    function next() {
+      if (current < total - 1) { current++; render(); }
+    }
+
+    function sayYes() {
+      document.querySelector('.answer-buttons').style.display = 'none';
+      document.getElementById('confirmed').innerHTML =
+        '<div class="confirmed">She said maybe... but we both know that means yes. ♡</div>';
+      launchHearts();
+    }
+
+    function moveNo() {
+      noMoves++;
+      const btn = document.getElementById('noBtn');
+      const offsets = [
+        'translate(60px,-20px)', 'translate(-80px,30px)',
+        'translate(100px,50px)', 'translate(-40px,-60px)',
+        'translate(70px,-80px)'
+      ];
+      if (noMoves >= 5) {
+        btn.style.display = 'none';
+        setTimeout(sayYes, 300);
+      } else {
+        btn.style.transform = offsets[noMoves - 1];
+        if (noMoves === 3) btn.textContent = "Stop trying to escape...";
+        if (noMoves === 4) btn.textContent = "Last chance to run...";
+      }
+    }
+
+    function launchHearts() {
+      const shower = document.createElement('div');
+      shower.className = 'heart-shower';
+      document.body.appendChild(shower);
+      const hearts = ['♡', '♥', '✿', '❀', '✾'];
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'floating-h';
+          h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          h.style.left = Math.random() * 100 + 'vw';
+          h.style.bottom = '-20px';
+          h.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+          h.style.animationDelay = (Math.random() * 0.5) + 's';
+          shower.appendChild(h);
+        }, i * 80);
+      }
+      setTimeout(() => shower.remove(), 4000);
+    }
+
+    function addPetals() {
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = '-20px';
+        p.style.animationDuration = (8 + Math.random() * 10) + 's';
+        p.style.animationDelay = (Math.random() * 14) + 's';
+        p.style.opacity = 0.1 + Math.random() * 0.25;
+        p.style.transform = 'scale(' + (0.5 + Math.random()) + ')';
+        document.body.appendChild(p);
+      }
+    }
+
+    addPetals();
+    render();
+  </script>
+</body>
+</html>
